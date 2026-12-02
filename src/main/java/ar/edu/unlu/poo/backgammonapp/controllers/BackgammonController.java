@@ -69,7 +69,7 @@ public class BackgammonController implements Observador {
     public void actualizar() {
         // Cuando el modelo avisa que hubo un cambio, actualizamos la vista
         vistaConsol.mostrarTablero(modelo.getTablero());
-        vistaConsol.mostrarMensaje(">> TURNO ACTUAL -> " + modelo.getJugadorActual().getNombre());
+        vistaConsol.mostrarMensaje(">> TURNO ACTUAL -> " + modelo.getJugadorActual().getNombre() + " ficha " + modelo.getJugadorActual().getColorJugador());
         vistaConsol.mostrarDados(modelo.getDadosDisponibles());
     }
 

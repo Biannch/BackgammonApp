@@ -72,6 +72,7 @@ public class ModeloBackgammonMain implements Observable {
 
     public boolean moverFicha(int origen, int destino){
         // le pide a reglamento los movimientosPosibles
+        reglamento.obtenerMovimientosPosibles(tablero, turno);
         // busca si en la lista coincide alguno con origen, destino
         // si la lista está vacía ---> no hay movs. posibles, pasar turno
         // si nada coincide ---> mov. ilegal
