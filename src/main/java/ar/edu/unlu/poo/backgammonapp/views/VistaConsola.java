@@ -109,7 +109,11 @@ public class VistaConsola {
     }
 
     public void mostrarDados(List<Integer> dados){
-        System.out.println("Dados disponibles: " + dados);
+        if(dados.isEmpty()){
+            System.out.println("DADOS DISPONIBLES: falta tirar los dados");
+            return;
+        }
+        System.out.println("DADOS DISPONIBLES: " + dados);
     }
 
     public void mostrarMensaje(String mensaje){

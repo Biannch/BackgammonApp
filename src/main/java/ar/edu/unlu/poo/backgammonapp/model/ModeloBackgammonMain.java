@@ -28,7 +28,7 @@ public class ModeloBackgammonMain implements Observable {
         // turno se define luego de tirar los dados y que salga el mas grande
     }
 
-    public boolean registrarJugador(String nombre){ // todo hacer boolean
+    public boolean registrarJugador(String nombre){
         if(this.jugador1 == null){
             this.jugador1 = new Jugador(nombre);
         }

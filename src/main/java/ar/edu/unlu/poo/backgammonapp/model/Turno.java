@@ -16,10 +16,13 @@ public class Turno {
     }
 
     public void primerTiro(Dado dado1, Dado dado2){
-        int v1 = dado1.tirar();
-        int v2 = dado2.tirar();
+        int v1, v2;
+        do{
+            v1 = dado1.tirar();
+            v2 = dado2.tirar();
+        } while (v1 == v2);
 
-        if(v2 > v1){ // todo contemplar empate
+        if(v2 > v1){
             cambiarTurno();
         }
         this.valoresDisponibles.clear();
