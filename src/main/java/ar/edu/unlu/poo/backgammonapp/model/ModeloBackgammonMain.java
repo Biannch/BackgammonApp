@@ -71,13 +71,18 @@ public class ModeloBackgammonMain implements Observable {
     }
 
     public boolean moverFicha(int origen, int destino){
+        if (!turno.yaTiroDados() || !turno.tieneValoresDisponibles()) {
+            return false;
+        }
         // backgammon le pide a reglamento los movimientosPosibles
         //reglamento.obtenerMovimientosPosibles(tablero, turno);
         // busca si en la lista coincide alguno con origen, destino
         // si la lista está vacía ---> no hay movs. posibles, pasar turno
         // si nada coincide ---> mov. ilegal
         // si hay match, le pasamos el mov a tablero para que lo ejecute
-        tablero.ejecutarMovimiento(origen, destino);
+        if(!tablero.ejecutarMovimiento(origen, destino)){
+            return false;
+        }
         turno.consumirValor(destino);
         // ModeloBackgammonMain consume el dado del turno
         // se vuelven a consultar movs posibles (por si hay q pasar el turno otra vez)

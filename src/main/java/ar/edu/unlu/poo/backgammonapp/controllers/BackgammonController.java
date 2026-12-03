@@ -36,8 +36,8 @@ public class BackgammonController implements Observador {
                     //          modelo.selectPuntaOrigen(int indice);
                     // 2. seleccion punta destino >> validación
                     //          modelo.selectPuntaDestino(int indice);  
-                    int origen = vistaConsol.pedirPunta(">> Punta origen (1-24): ");
-                    int destino = vistaConsol.pedirPunta(">> Punta destino (1-24): ");
+                    int origen = vistaConsol.pedirInt(">> Punta origen (1-24): ");
+                    int destino = vistaConsol.pedirInt(">> Punta destino (1-24): ");
                     if (!modelo.moverFicha(origen, destino)){
                         vistaConsol.mostrarMensaje("Movimiento inválido según el reglamento.");
                     }

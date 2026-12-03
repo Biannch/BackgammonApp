@@ -30,28 +30,50 @@ public class Tablero {
         inicializarFichas(19, ColorFicha.BLANCA, 5);
     }
 
-    private void inicializarFichas(int indiceLista, ColorFicha color, int cantidad){
-        Punta punta = puntaList.get(indiceLista-1);
+    private void inicializarFichas(int numeroPunta, ColorFicha color, int cantidad) {
+        Punta punta = getPunta(numeroPunta);
         for (int i = 0; i < cantidad; i++) {
             punta.agregarFicha(new Ficha(color));
         }
     }
 
-    public boolean ejecutarMovimiento(int origen, int destino){
+    public boolean ejecutarMovimiento(int origen, int destino) {
         Punta puntaOrigen = getPunta(origen);
         Punta puntaDestino = getPunta(destino);
-        Ficha ficha = puntaOrigen.sacarFicha();
-        if(puntaDestino.agregarFicha(ficha)){
-            return true;
-        }
-        else{
-            puntaOrigen.agregarFicha(ficha);
+
+        if (puntaOrigen.estaVacia()) {
             return false;
+        }
+
+        Ficha fichaMovida = puntaOrigen.verTope();
+        if (!puntaDestino.puedeRecibirFicha(fichaMovida)) {
+            return false;
+        }
+
+        // Si hay 1 sola ficha rival en el destino, se captura y va a su barra
+        if (!puntaDestino.estaVacia() && puntaDestino.getColor() != fichaMovida.getColor()) {
+            Ficha fichaCapturada = puntaDestino.sacarFicha();
+            enviarABarra(fichaCapturada);
+        }
+
+        puntaOrigen.sacarFicha();
+        puntaDestino.agregarFicha(fichaMovida);
+        return true;
+    }
+
+    private void enviarABarra(Ficha ficha) {
+        if (ficha.getColor() == ColorFicha.NEGRA) {
+            barraNegras.agregarFicha(ficha);
+        } else {
+            barraBlancas.agregarFicha(ficha);
         }
     }
 
-    public Punta getPunta(int i){
-        return puntaList.get(i);
+    public Punta getPunta(int numeroPunta) {
+        if (numeroPunta < 1 || numeroPunta > CANT_PUNTAS) {
+            throw new IllegalArgumentException("El número de punta debe estar entre 1 y " + CANT_PUNTAS + ": " + numeroPunta);
+        }
+        return puntaList.get(numeroPunta - 1);
     }
 
     public int getCantidadEnBarra(ColorFicha colorFicha){

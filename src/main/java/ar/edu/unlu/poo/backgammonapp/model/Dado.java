@@ -7,7 +7,7 @@ public class Dado {
     private static final Random numeroRandom = new Random();
 
     public Dado(){
-    }
+    } // todo: consume el valor fijandose en la casilla y no en la distancia
 
     public int tirar(){
         this.cara = numeroRandom.nextInt(6) + 1;
