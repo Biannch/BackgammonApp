@@ -26,11 +26,12 @@ public class Punta extends ContenedorFicha {
     }
 
     @Override
-    public void agregarFicha(Ficha ficha) {
+    public boolean agregarFicha(Ficha ficha) {
         if (puedeRecibirFicha(ficha)) {
             super.agregarFicha(ficha); // Usa el del padre sin tocar fichaStack
             colorDom = ficha.getColor();
         }
+        return false;
     }
 
     @Override

@@ -4,27 +4,30 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 
 public abstract class ContenedorFicha{
-    private ArrayDeque<Ficha> fichaStack; // Atributo compartido (estado)
+    private final ArrayDeque<Ficha> fichaStack = new ArrayDeque<>(); // Atributo compartido (estado)
 
-    public ContenedorFicha(){
-        this.fichaStack = new ArrayDeque<>();
-    }
-
-    public void agregarFicha(Ficha ficha) {
-        if (puedeRecibirFicha(ficha)) {
-            fichaStack.push(ficha);
+    public boolean agregarFicha(Ficha ficha) {
+        if (ficha == null || !puedeRecibirFicha(ficha)) {
+            return false;
         }
+        fichaStack.push(ficha);
+        return true;
     }
 
     public Ficha sacarFicha() {
-        if (estaVacia()){
-            return null;
-        }
-        return fichaStack.pop();
+        return fichaStack.isEmpty() ? null : fichaStack.pop();
+    }
+
+    public Ficha verTope() {
+        return fichaStack.peek();
     }
 
     public boolean estaVacia(){
         return fichaStack.isEmpty();
+    }
+
+    public ColorFicha getColor() {
+        return estaVacia() ? null : fichaStack.peek().getColor();
     }
 
     public int getCantidadFichas(){ // Metodo ya implementado que funciona igual para todos
