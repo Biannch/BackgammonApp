@@ -57,7 +57,7 @@ public class VistaConsola {
 
     private String informacionPunta(Punta punta){
         if (punta.estaVacia()) return "[--]";
-        String letra = (punta.getColorDom() == ColorFicha.BLANCA) ? "B" : "N";
+        String letra = (punta.getColor() == ColorFicha.BLANCA) ? "B" : "N";
         return String.format("[%d%s]", punta.getCantidadFichas(), letra);
     }
 

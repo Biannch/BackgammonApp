@@ -6,7 +6,7 @@ import java.util.ArrayList;
 public abstract class ContenedorFicha{
     private final ArrayDeque<Ficha> fichaStack = new ArrayDeque<>(); // Atributo compartido (estado)
 
-    public boolean agregarFicha(Ficha ficha) {
+    public boolean agregarFicha(Ficha ficha){
         if (ficha == null || !puedeRecibirFicha(ficha)) {
             return false;
         }
@@ -14,11 +14,11 @@ public abstract class ContenedorFicha{
         return true;
     }
 
-    public Ficha sacarFicha() {
+    public Ficha sacarFicha(){
         return fichaStack.isEmpty() ? null : fichaStack.pop();
     }
 
-    public Ficha verTope() {
+    public Ficha verTope(){
         return fichaStack.peek();
     }
 
@@ -26,7 +26,7 @@ public abstract class ContenedorFicha{
         return fichaStack.isEmpty();
     }
 
-    public ColorFicha getColor() {
+    public ColorFicha getColor(){
         return estaVacia() ? null : fichaStack.peek().getColor();
     }
 

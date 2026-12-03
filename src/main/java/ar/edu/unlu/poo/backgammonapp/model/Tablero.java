@@ -17,7 +17,7 @@ public class Tablero {
         }
     }
 
-    public void inicializar() {
+    public void inicializar(){
         // Fichas negras
         inicializarFichas(24, ColorFicha.NEGRA, 2);
         inicializarFichas(13, ColorFicha.NEGRA, 5);
@@ -30,25 +30,38 @@ public class Tablero {
         inicializarFichas(19, ColorFicha.BLANCA, 5);
     }
 
-    private void inicializarFichas(int indiceLista, ColorFicha color, int cantidad) {
+    private void inicializarFichas(int indiceLista, ColorFicha color, int cantidad){
         Punta punta = puntaList.get(indiceLista-1);
         for (int i = 0; i < cantidad; i++) {
             punta.agregarFicha(new Ficha(color));
         }
     }
 
-    public Punta getPunta(int i) {
+    public boolean ejecutarMovimiento(int origen, int destino){
+        Punta puntaOrigen = getPunta(origen);
+        Punta puntaDestino = getPunta(destino);
+        Ficha ficha = puntaOrigen.sacarFicha();
+        if(puntaDestino.agregarFicha(ficha)){
+            return true;
+        }
+        else{
+            puntaOrigen.agregarFicha(ficha);
+            return false;
+        }
+    }
+
+    public Punta getPunta(int i){
         return puntaList.get(i);
     }
 
-    public int getCantidadEnBarra(ColorFicha colorFicha) {
+    public int getCantidadEnBarra(ColorFicha colorFicha){
         if((colorFicha == barraNegras.getColor())){
             return barraNegras.getCantidadFichas();
         }
         return barraBlancas.getCantidadFichas();
     }
 
-    public int getCantidadEnSalida(ColorFicha colorFicha) {
+    public int getCantidadEnSalida(ColorFicha colorFicha){
         if(colorFicha == barraNegras.getColor()){
             return salidaNegras.getCantidadFichas();
         }
